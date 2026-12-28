@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://themoonlightlabs.github.io/demand-signals-dataset/schema/signal.schema.json",
+  "title": "Demand Signal Record",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "platform",
+    "community",
+    "primary_url",
+    "comment_count",
+    "observed_pain",
+    "incumbent_gap",
+    "wedge_spec",
+    "status"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^sig-[0-9]{3,}$" },
+    "title": { "type": "string", "minLength": 5 },
+    "platform": { "type": "string", "enum": ["reddit", "hackernews", "x", "github"] },
+    "community": { "type": "string", "minLength": 2 },
+    "primary_url": { "type": "string", "pattern": "^https://" },
+    "comment_count": { "type": "integer", "minimum": 1 },
+    "observed_pain": { "type": "string", "minLength": 20 },
+    "incumbent_gap": { "type": "string", "minLength": 10 },
+    "wedge_spec": { "type": "string", "minLength": 10 },
+    "fixture": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["open", "converted", "published"] },
+    "converted_artifact": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}
