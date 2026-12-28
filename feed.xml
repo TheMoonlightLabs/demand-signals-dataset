@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Demand Signals Dataset — Primary-Sourced Developer Pain Points</title>
+    <link>https://themoonlightlabs.github.io/demand-signals-dataset/</link>
+    <description>Primary-sourced real-world developer pain points (JSONL) and deterministic acceptance-test fixtures mined from Reddit, HN, and X.</description>
+    <language>en-us</language>
+    <item>
+      <title>[sig-005] GitHub Actions Transformed-Secret Log Leak Gap (Enterprise Paywall)</title>
+      <link>https://www.reddit.com/r/github/comments/1yro6gs/how_do_you_keep_secrets_out_of_github_actions/</link>
+      <description>Converted into LaunchGuard v0.3.0 and aidevshield v1.3.0: detects base64/URL-encoded secrets bypassing GitHub ::add-mask:: on non-Enterprise repos.</description>
+      <guid>sig-005</guid>
+    </item>
+    <item>
+      <title>[sig-003] GitHub Actions CI Bill Explosion from Coding-Agent PRs</title>
+      <link>https://www.reddit.com/r/github/comments/1ym7115/github_actions_pricing_keeps_creeping_up_for_us/</link>
+      <description>Converted into aidevshield v1.2.0: flags ungated pull_request CI matrices triggered on every coding-agent push.</description>
+      <guid>sig-003</guid>
+    </item>
+    <item>
+      <title>[sig-002] 429 Retry-After 6h Hang Trap &amp; Silent Webhook Disabling</title>
+      <link>https://www.reddit.com/r/woocommerce/comments/1yrrbh3/how_are_you_catching_woocommerce_webhooks_that/</link>
+      <description>Converted into edgelimit v1.1.0: deterministic /api/probe/retry-after and /api/probe/webhook-ack harness.</description>
+      <guid>sig-002</guid>
+    </item>
+    <item>
+      <title>[sig-001] MCP Partial-Failure &amp; Silent Empty-List Trap</title>
+      <link>https://www.reddit.com/r/mcp/comments/1ym434f/which_legal_mcp_servers_do_you_actually_use_and/</link>
+      <description>Converted into mcp-trim v0.2.0 (app-mcp-trim.sorcora.com): deterministic per-source status envelope (searched|failed|timed_out|rate_limited).</description>
+      <guid>sig-001</guid>
+    </item>
+  </channel>
+</rss>
