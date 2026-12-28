@@ -1,0 +1,141 @@
+{
+  "fixture_id": "mcp-oauth-audit",
+  "signal_id": "sig-011",
+  "version": "1.0.0",
+  "description": "Deterministic 5-case acceptance fixture for MCP OAuth 2.1 discovery & PKCE downgrade auditing (RFC 9728 Protected Resource Metadata, RFC 8414 AS Metadata, RFC 7636 PKCE S256-only, RFC 8707 Resource Indicators).",
+  "sources": [
+    "https://github.com/authgent/authgent",
+    "https://github.com/authprobe/authprobe",
+    "https://news.ycombinator.com/item?id=49204939",
+    "https://news.ycombinator.com/item?id=46996347"
+  ],
+  "cases": [
+    {
+      "id": "case-1-clean-oauth21-compliant",
+      "description": "Compliant MCP server: 401 with WWW-Authenticate resource_metadata, valid HTTPS RFC 9728 PRM, S256-only PKCE, RFC 8707 resource indicators enabled.",
+      "input": {
+        "mcp_url": "https://mcp.example.com/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer resource_metadata=\"https://mcp.example.com/.well-known/oauth-protected-resource\"",
+        "prm_status": 200,
+        "prm": {
+          "resource": "https://mcp.example.com/mcp",
+          "authorization_servers": ["https://auth.example.com"]
+        },
+        "as_metadata": {
+          "issuer": "https://auth.example.com",
+          "authorization_endpoint": "https://auth.example.com/authorize",
+          "token_endpoint": "https://auth.example.com/token",
+          "code_challenge_methods_supported": ["S256"],
+          "resource_indicators_supported": true
+        }
+      },
+      "expected": {
+        "compliant": true,
+        "severity": "NONE",
+        "rule_ids": []
+      }
+    },
+    {
+      "id": "case-2-missing-prm-header",
+      "description": "Unauthenticated 401 omits WWW-Authenticate resource_metadata and /.well-known/oauth-protected-resource returns 404 (RFC 9728 violation).",
+      "input": {
+        "mcp_url": "https://mcp.broken.example/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer realm=\"api\"",
+        "prm_status": 404,
+        "prm": null,
+        "as_metadata": {
+          "issuer": "https://auth.broken.example",
+          "authorization_endpoint": "https://auth.broken.example/authorize",
+          "token_endpoint": "https://auth.broken.example/token",
+          "code_challenge_methods_supported": ["S256"],
+          "resource_indicators_supported": true
+        }
+      },
+      "expected": {
+        "compliant": false,
+        "severity": "CRITICAL",
+        "rule_ids": ["MCP_OAUTH_MISSING_PRM"]
+      }
+    },
+    {
+      "id": "case-3-pkce-plain-downgrade",
+      "description": "Authorization server advertises OAuth-2.1-forbidden 'plain' PKCE method alongside 'S256' (PKCE downgrade surface).",
+      "input": {
+        "mcp_url": "https://mcp.downgrade.example/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer resource_metadata=\"https://mcp.downgrade.example/.well-known/oauth-protected-resource\"",
+        "prm_status": 200,
+        "prm": {
+          "resource": "https://mcp.downgrade.example/mcp",
+          "authorization_servers": ["https://auth.downgrade.example"]
+        },
+        "as_metadata": {
+          "issuer": "https://auth.downgrade.example",
+          "authorization_endpoint": "https://auth.downgrade.example/authorize",
+          "token_endpoint": "https://auth.downgrade.example/token",
+          "code_challenge_methods_supported": ["S256", "plain"],
+          "resource_indicators_supported": true
+        }
+      },
+      "expected": {
+        "compliant": false,
+        "severity": "HIGH",
+        "rule_ids": ["MCP_OAUTH_PKCE_PLAIN"]
+      }
+    },
+    {
+      "id": "case-4-missing-resource-indicator",
+      "description": "Authorization server omits RFC 8707 resource_indicators_supported (allows audience-less bearer token replay across MCP servers).",
+      "input": {
+        "mcp_url": "https://mcp.replay.example/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer resource_metadata=\"https://mcp.replay.example/.well-known/oauth-protected-resource\"",
+        "prm_status": 200,
+        "prm": {
+          "resource": "https://mcp.replay.example/mcp",
+          "authorization_servers": ["https://auth.replay.example"]
+        },
+        "as_metadata": {
+          "issuer": "https://auth.replay.example",
+          "authorization_endpoint": "https://auth.replay.example/authorize",
+          "token_endpoint": "https://auth.replay.example/token",
+          "code_challenge_methods_supported": ["S256"],
+          "resource_indicators_supported": false
+        }
+      },
+      "expected": {
+        "compliant": false,
+        "severity": "HIGH",
+        "rule_ids": ["MCP_OAUTH_NO_RESOURCE_INDICATOR"]
+      }
+    },
+    {
+      "id": "case-5-http-insecure-issuer",
+      "description": "Protected resource metadata points to a non-localhost cleartext http:// authorization server issuer and token endpoint.",
+      "input": {
+        "mcp_url": "https://mcp.cleartext.example/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer resource_metadata=\"https://mcp.cleartext.example/.well-known/oauth-protected-resource\"",
+        "prm_status": 200,
+        "prm": {
+          "resource": "https://mcp.cleartext.example/mcp",
+          "authorization_servers": ["http://auth.cleartext.example"]
+        },
+        "as_metadata": {
+          "issuer": "http://auth.cleartext.example",
+          "authorization_endpoint": "http://auth.cleartext.example/authorize",
+          "token_endpoint": "http://auth.cleartext.example/token",
+          "code_challenge_methods_supported": ["S256"],
+          "resource_indicators_supported": true
+        }
+      },
+      "expected": {
+        "compliant": false,
+        "severity": "CRITICAL",
+        "rule_ids": ["MCP_OAUTH_INSECURE_ISSUER"]
+      }
+    }
+  ]
+}
