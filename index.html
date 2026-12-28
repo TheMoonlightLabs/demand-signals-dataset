@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demand Signals Dataset — Primary-Sourced Developer Pain Points &amp; Acceptance Fixtures</title>
+  <meta name="description" content="Primary-sourced real-world developer pain-point dataset (JSONL) and deterministic acceptance-test fixtures mined from Reddit, HN, and X." />
+  <link rel="alternate" type="application/rss+xml" title="Demand Signals RSS" href="./feed.xml" />
+  <link rel="describedby" type="text/markdown" href="./llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Agent Skill Spec" href="./SKILL.md" />
+  <style>
+    :root { --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --card:#ffffff; --border:#e7e5e4; --accent:#0f766e; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    main { max-width:920px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    h1 { font-size:2rem; line-height:1.2; margin:0 0 .5rem; letter-spacing:-.02em; }
+    .sub { color:var(--muted); margin:0 0 1.5rem; font-size:1.05rem; }
+    .links { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; }
+    .links a { font-size:.875rem; color:var(--accent); text-decoration:none; border:1px solid var(--border); background:var(--card); padding:.35rem .7rem; border-radius:6px; }
+    .links a:hover { border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; font-size:.8rem; color:var(--muted); margin-bottom:.4rem; }
+    .badge { padding:.15rem .5rem; border-radius:999px; font-weight:600; background:#ecfdf5; color:#065f46; }
+    .badge.pub { background:#eff6ff; color:#1e40af; }
+    h2 { font-size:1.15rem; margin:.2rem 0 .5rem; }
+    p { margin:.35rem 0; font-size:.95rem; }
+    code { background:#f5f5f4; padding:.1rem .3rem; border-radius:4px; font-size:.85rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Demand Signals Dataset</h1>
+  <p class="sub">Primary-sourced real-world developer pain points (JSONL) paired with deterministic acceptance-test fixtures — 4/4 feature-wedge signals converted into 5 live production tools.</p>
+  <div class="links">
+    <a href="./data/signals.jsonl">data/signals.jsonl</a>
+    <a href="./SKILL.md">SKILL.md</a>
+    <a href="./llms.txt">llms.txt</a>
+    <a href="./feed.xml">RSS Feed</a>
+    <a href="https://github.com/TheMoonlightLabs/demand-signals-dataset">GitHub Repo</a>
+    <a href="https://press.sorcora.com/articles/why-real-users-reject-ai-wrappers">Sorcora Press Essay</a>
+  </div>
+  <div id="list">Loading verified signals from <code>./data/signals.jsonl</code>…</div>
+</main>
+<script>
+fetch('./data/signals.jsonl').then(r => r.text()).then(txt => {
+  const rows = txt.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const el = document.getElementById('list');
+  el.innerHTML = rows.map(s => `
+    <article class="card">
+      <div class="meta">
+        <code>${s.id}</code>
+        <span>${s.community} (${s.comment_count} comments)</span>
+        <span class="badge ${s.status === 'published' ? 'pub' : ''}">${s.status}</span>
+      </div>
+      <h2>${s.title}</h2>
+      <p><strong>Observed Pain:</strong> ${s.observed_pain}</p>
+      <p><strong>Wedge Spec:</strong> ${s.wedge_spec}</p>
+      <p>
+        <a href="${s.primary_url}" target="_blank" rel="noopener">Primary Thread</a>
+        ${s.fixture ? ` · <a href="./${s.fixture}">Acceptance Fixture</a>` : ''}
+        ${s.converted_artifact ? ` · <a href="${s.converted_artifact}" target="_blank" rel="noopener">Live Conversion</a>` : ''}
+      </p>
+    </article>
+  `).join('');
+}).catch(err => {
+  document.getElementById('list').textContent = 'Failed to load signals.jsonl: ' + err;
+});
+</script>
+</body>
+</html>
