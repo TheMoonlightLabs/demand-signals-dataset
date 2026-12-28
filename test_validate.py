@@ -36,10 +36,12 @@ class TestDemandSignalsDataset(unittest.TestCase):
                 json.loads(fpath.read_text(encoding="utf-8"))
 
     def test_dual_audience_docs_non_empty(self):
-        for name in ("README.md", "SKILL.md", "llms.txt"):
+        for name in ("README.md", "SKILL.md", "llms.txt", "index.html", "feed.xml", "schema/signal.schema.json"):
             p = ROOT / name
-            self.assertTrue(p.exists())
+            self.assertTrue(p.exists(), f"Missing {name}")
             self.assertGreater(len(p.read_text(encoding="utf-8").strip()), 50)
+        schema = json.loads((ROOT / "schema" / "signal.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("required", schema)
 
 
 if __name__ == "__main__":
