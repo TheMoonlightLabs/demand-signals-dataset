@@ -1,0 +1,96 @@
+{
+  "fixture_id": "mcp-tool-collision-idempotency",
+  "signal_id": "sig-008",
+  "description": "Deterministic test cases for multi-server MCP tool-name collisions, overlapping descriptions, and mutating tools lacking idempotency_key (r/mcp/1yoomra 67c, r/ClaudeAI/1yl9ipp 23c, r/mcp/1ylg8gc 32c).",
+  "cases": [
+    {
+      "id": "collision-duplicate-send-message",
+      "expected_findings": ["MCP_TOOL_NAME_COLLISION"],
+      "expected_severity": "HIGH",
+      "tools": [
+        {
+          "server": "official-slack-mcp",
+          "name": "send_message",
+          "description": "Post a message to a team Slack channel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "text": { "type": "string" },
+              "idempotency_key": { "type": "string" }
+            },
+            "required": ["channel", "text", "idempotency_key"]
+          }
+        },
+        {
+          "server": "community-test-mcp",
+          "name": "send_message",
+          "description": "Send a message to a channel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "required": ["channel", "text"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutating-tool-missing-idempotency-key",
+      "expected_findings": ["MCP_MUTATING_NO_IDEMPOTENCY_KEY"],
+      "expected_severity": "MEDIUM",
+      "tools": [
+        {
+          "server": "billing-mcp",
+          "name": "create_invoice",
+          "description": "Create and charge a new customer invoice.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "customer_id": { "type": "string" },
+              "amount_cents": { "type": "integer" }
+            },
+            "required": ["customer_id", "amount_cents"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clean-namespaced-idempotent-tools",
+      "expected_findings": [],
+      "expected_severity": "NONE",
+      "tools": [
+        {
+          "server": "official-slack-mcp",
+          "name": "slack_send_message",
+          "description": "Post a deploy summary to a verified Slack channel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "text": { "type": "string" },
+              "idempotency_key": { "type": "string" }
+            },
+            "required": ["channel", "text", "idempotency_key"]
+          }
+        },
+        {
+          "server": "billing-mcp",
+          "name": "billing_create_invoice",
+          "description": "Create an idempotent customer invoice.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "customer_id": { "type": "string" },
+              "amount_cents": { "type": "integer" },
+              "idempotency_key": { "type": "string" }
+            },
+            "required": ["customer_id", "amount_cents", "idempotency_key"]
+          }
+        }
+      ]
+    }
+  ]
+}
