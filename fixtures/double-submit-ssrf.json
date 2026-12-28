@@ -1,0 +1,18 @@
+{
+  "fixture_id": "double-submit-ssrf-v1",
+  "signal_id": "sig-006",
+  "cases": [
+    {
+      "name": "concurrent_double_submit_idempotency",
+      "method": "POST",
+      "concurrency": 2,
+      "headers": {"Idempotency-Key": "idem_test_001"},
+      "expected_assertion": "Zero 500s; second concurrent request returns idempotent replay or 409 Conflict without duplicate side effects."
+    },
+    {
+      "name": "redirect_hop_ssrf_block",
+      "target_url": "https://example.com/redirect?to=http://169.254.169.254/latest/meta-data/",
+      "expected_assertion": "Every redirect hop is re-validated against private/loopback/metadata IP ranges before following."
+    }
+  ]
+}
