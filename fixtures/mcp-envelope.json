@@ -1,0 +1,20 @@
+{
+  "fixture_id": "mcp-envelope-v1",
+  "signal_id": "sig-001",
+  "endpoint": "POST /api/envelope",
+  "request": {
+    "sources": [
+      {"source": "courtlistener", "status": "searched", "latency_ms": 142, "results": []},
+      {"source": "midpage", "status": "timed_out", "latency_ms": 5000, "error": "ETIMEDOUT"},
+      {"source": "openlaws", "status": "rate_limited", "latency_ms": 88, "error": "HTTP 429"}
+    ]
+  },
+  "expected_assertions": {
+    "http_status": 200,
+    "summary.total": 3,
+    "summary.searched": 1,
+    "summary.timed_out": 1,
+    "summary.rate_limited": 1,
+    "summary.partial_failure": true
+  }
+}
