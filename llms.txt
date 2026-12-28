@@ -1,0 +1,10 @@
+# Demand Signals Dataset (llms.txt)
+> Primary-sourced real-world developer pain-point dataset (JSONL) and deterministic acceptance-test fixtures mined from Reddit/HN/X via Monid.
+
+## Core Files
+- /README.md: Overview, schema, and verified production conversions
+- /SKILL.md: Agent quickstart and consumption contract
+- /data/signals.jsonl: Structured primary-sourced demand signals (zero fabricated metrics)
+- /fixtures/mcp-envelope.json: Deterministic acceptance fixture for MCP partial-failure envelopes
+- /fixtures/retry-after-probe.json: Deterministic acceptance fixture for 429 Retry-After & webhook ack probes
+- /test_validate.py: Automated schema & fixture validator
