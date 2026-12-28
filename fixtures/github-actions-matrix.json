@@ -1,0 +1,16 @@
+{
+  "fixture_id": "github-actions-matrix-v1",
+  "signal_id": "sig-003",
+  "endpoint": "POST /api/scan",
+  "request": {
+    "format": "json",
+    "files": {
+      ".github/workflows/ci.yml": "name: CI\non:\n  pull_request:\njobs:\n  test:\n    strategy:\n      matrix:\n        node: [18, 20, 22]\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm test\n"
+    }
+  },
+  "expected_assertions": {
+    "http_status": 200,
+    "finding_title_contains": "Ungated CI matrix on pull_request",
+    "negative_malformed_json_http_status": 400
+  }
+}
