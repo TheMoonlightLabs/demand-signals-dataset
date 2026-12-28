@@ -1,0 +1,34 @@
+{
+  "fixture_id": "retry-after-probe-v1",
+  "signal_id": "sig-002",
+  "cases": [
+    {
+      "name": "retry_after_429",
+      "endpoint": "POST /api/probe/retry-after",
+      "request": {"mode": "retry_after_hang", "retry_after_s": 21600},
+      "expected_http_status": 429,
+      "expected_field": "error == 'rate_limited'"
+    },
+    {
+      "name": "malformed_json_fail_closed",
+      "endpoint": "POST /api/probe/retry-after",
+      "raw_body": "{bad json",
+      "expected_http_status": 400,
+      "expected_field": "error == 'malformed_json'"
+    },
+    {
+      "name": "webhook_ack_happy_path",
+      "endpoint": "POST /api/probe/webhook-ack",
+      "request": {"delivery_id": "wc_deliv_001", "latency_ms": 500},
+      "expected_http_status": 200,
+      "expected_field": "idempotency_key_recommended"
+    },
+    {
+      "name": "webhook_ack_missing_delivery_id",
+      "endpoint": "POST /api/probe/webhook-ack",
+      "request": {"latency_ms": 500},
+      "expected_http_status": 400,
+      "expected_field": "error == 'missing_delivery_id'"
+    }
+  ]
+}
