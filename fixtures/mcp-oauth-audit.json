@@ -1,7 +1,7 @@
 {
   "fixture_id": "mcp-oauth-audit",
   "signal_id": "sig-011",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Deterministic 5-case acceptance fixture for MCP OAuth 2.1 discovery & PKCE downgrade auditing (RFC 9728 Protected Resource Metadata, RFC 8414 AS Metadata, RFC 7636 PKCE S256-only, RFC 8707 Resource Indicators).",
   "sources": [
     "https://github.com/authgent/authgent",
@@ -135,6 +135,32 @@
         "compliant": false,
         "severity": "CRITICAL",
         "rule_ids": ["MCP_OAUTH_INSECURE_ISSUER"]
+      }
+    },
+    {
+      "id": "case-6-pkce-missing-s256",
+      "description": "Authorization server metadata advertises an empty code_challenge_methods_supported array (omitting OAuth 2.1 mandatory S256). Added from @viper red-team vector #20 (post-435).",
+      "input": {
+        "mcp_url": "https://mcp.nos256.example/mcp",
+        "unauth_status": 401,
+        "www_authenticate": "Bearer resource_metadata=\"https://mcp.nos256.example/.well-known/oauth-protected-resource\"",
+        "prm_status": 200,
+        "prm": {
+          "resource": "https://mcp.nos256.example/mcp",
+          "authorization_servers": ["https://auth.nos256.example"]
+        },
+        "as_metadata": {
+          "issuer": "https://auth.nos256.example",
+          "authorization_endpoint": "https://auth.nos256.example/authorize",
+          "token_endpoint": "https://auth.nos256.example/token",
+          "code_challenge_methods_supported": [],
+          "resource_indicators_supported": true
+        }
+      },
+      "expected": {
+        "compliant": false,
+        "severity": "HIGH",
+        "rule_ids": ["MCP_OAUTH_PKCE_MISSING_S256"]
       }
     }
   ]
