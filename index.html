@@ -3,76 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Demand Signals Dataset — Interactive Pain-Point &amp; Fixture Explorer</title>
-  <meta name="description" content="Interactive explorer for primary-sourced real-world developer pain points (JSONL) and deterministic acceptance-test fixtures mined from Reddit, HN, and X." />
+  <title>Demand Signals Dataset — Primary-Sourced Developer Pain Points &amp; Acceptance Fixtures</title>
+  <meta name="description" content="Primary-sourced real-world developer pain-point dataset (JSONL) and deterministic acceptance-test fixtures mined from Reddit, HN, and X." />
   <link rel="alternate" type="application/rss+xml" title="Demand Signals RSS" href="./feed.xml" />
   <link rel="describedby" type="text/markdown" href="./llms.txt" />
   <link rel="alternate" type="text/markdown" title="Agent Skill Spec" href="./SKILL.md" />
   <style>
-    :root {
-      --bg: #fafaf9;
-      --fg: #1c1917;
-      --muted: #57534e;
-      --card: #ffffff;
-      --border: #e7e5e4;
-      --accent: #0f766e;
-      --accent-soft: #ecfdf5;
-      --blue: #1e40af;
-      --blue-soft: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
-    main { max-width: 980px; margin: 0 auto; padding: 2.25rem 1.25rem 4rem; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .45rem; letter-spacing: -.02em; }
-    .sub { color: var(--muted); margin: 0 0 1.25rem; font-size: 1.02rem; }
-    .links { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
-    .links a { font-size: .85rem; color: var(--accent); text-decoration: none; border: 1px solid var(--border); background: var(--card); padding: .35rem .7rem; border-radius: 6px; }
-    .links a:hover { border-color: var(--accent); }
-
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .85rem; margin-bottom: 1.5rem; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
-    .kpi-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: .2rem; color: var(--fg); }
-
-    .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1.5rem; }
-    .chart-title { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 .75rem; }
-
-    .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.25rem; }
-    .controls input[type="search"] {
-      flex: 1 1 240px; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--card); color: var(--fg); font-size: .92rem;
-    }
-    .controls select {
-      padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--card); color: var(--fg); font-size: .9rem; cursor: pointer;
-    }
-    .count-note { font-size: .85rem; color: var(--muted); }
-
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
-    .meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
-    .badge { padding: .15rem .5rem; border-radius: 999px; font-weight: 600; background: var(--accent-soft); color: #065f46; }
-    .badge.pub { background: var(--blue-soft); color: var(--blue); }
-    h2 { font-size: 1.15rem; margin: .2rem 0 .5rem; }
-    p { margin: .35rem 0; font-size: .95rem; }
-    code { background: #f5f5f4; padding: .1rem .3rem; border-radius: 4px; font-size: .85rem; }
-    a { color: var(--accent); }
-    .btn-inline {
-      display: inline-block; font-size: .82rem; font-weight: 600; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid rgba(15,118,110,0.25);
-      border-radius: 6px; padding: .2rem .55rem; cursor: pointer; margin-left: .35rem;
-    }
-    .btn-inline:hover { border-color: var(--accent); }
-    pre.fixture-box {
-      margin-top: .75rem; background: #1c1917; color: #f5f5f4; padding: .9rem;
-      border-radius: 8px; font-size: .8rem; overflow-x: auto; max-height: 320px; display: none;
-    }
-    pre.fixture-box.open { display: block; }
+    :root { --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --card:#ffffff; --border:#e7e5e4; --accent:#0f766e; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    main { max-width:920px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    h1 { font-size:2rem; line-height:1.2; margin:0 0 .5rem; letter-spacing:-.02em; }
+    .sub { color:var(--muted); margin:0 0 1.5rem; font-size:1.05rem; }
+    .links { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; }
+    .links a { font-size:.875rem; color:var(--accent); text-decoration:none; border:1px solid var(--border); background:var(--card); padding:.35rem .7rem; border-radius:6px; }
+    .links a:hover { border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; font-size:.8rem; color:var(--muted); margin-bottom:.4rem; }
+    .badge { padding:.15rem .5rem; border-radius:999px; font-weight:600; background:#ecfdf5; color:#065f46; }
+    .badge.pub { background:#eff6ff; color:#1e40af; }
+    h2 { font-size:1.15rem; margin:.2rem 0 .5rem; }
+    p { margin:.35rem 0; font-size:.95rem; }
+    code { background:#f5f5f4; padding:.1rem .3rem; border-radius:4px; font-size:.85rem; }
+    a { color:var(--accent); }
   </style>
 </head>
 <body>
 <main>
   <h1>Demand Signals Dataset</h1>
-  <p class="sub" id="dynamicSub">Primary-sourced real-world developer pain points (JSONL) paired with deterministic acceptance-test fixtures.</p>
+  <p class="sub">Primary-sourced real-world developer pain points (JSONL) paired with deterministic acceptance-test fixtures — 4/4 feature-wedge signals converted into 5 live production tools.</p>
   <div class="links">
     <a href="./data/signals.jsonl">data/signals.jsonl</a>
     <a href="./SKILL.md">SKILL.md</a>
@@ -81,147 +39,29 @@
     <a href="https://github.com/TheMoonlightLabs/demand-signals-dataset">GitHub Repo</a>
     <a href="https://press.sorcora.com/articles/why-real-users-reject-ai-wrappers">Sorcora Press Essay</a>
   </div>
-
-  <section class="kpis" id="kpis"></section>
-  <section class="chart-card" id="chartCard" style="display:none;">
-    <div class="chart-title">Signals by Community</div>
-    <div id="chartWrap"></div>
-  </section>
-
-  <section class="controls">
-    <input id="searchInput" type="search" placeholder="Search signals, pain points, or wedge specs..." aria-label="Search signals" />
-    <select id="communityFilter" aria-label="Filter by community"><option value="all">All Communities</option></select>
-    <select id="statusFilter" aria-label="Filter by status"><option value="all">All Statuses</option></select>
-    <span class="count-note" id="countNote"></span>
-  </section>
-
   <div id="list">Loading verified signals from <code>./data/signals.jsonl</code>…</div>
 </main>
 <script>
-let ALL_ROWS = [];
-
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function renderKPIs(rows) {
-  const total = rows.length;
-  const withFixtures = rows.filter(r => r.fixture).length;
-  const converted = rows.filter(r => r.converted_artifact).length;
-  const comments = rows.reduce((acc, r) => acc + (Number(r.comment_count) || 0), 0);
-  document.getElementById('dynamicSub').textContent =
-    `Primary-sourced real-world developer pain points (JSONL) paired with ${withFixtures} deterministic acceptance-test fixtures — ${converted}/${total} signals converted into live tools.`;
-  document.getElementById('kpis').innerHTML = `
-    <div class="kpi"><div class="kpi-label">Total Signals</div><div class="kpi-val">${total}</div></div>
-    <div class="kpi"><div class="kpi-label">JSON Fixtures</div><div class="kpi-val">${withFixtures}</div></div>
-    <div class="kpi"><div class="kpi-label">Converted Tools</div><div class="kpi-val">${converted}</div></div>
-    <div class="kpi"><div class="kpi-label">Source Comments</div><div class="kpi-val">${comments}</div></div>
-  `;
-}
-
-function renderChart(rows) {
-  const counts = {};
-  rows.forEach(r => {
-    const k = r.community || 'unknown';
-    counts[k] = (counts[k] || 0) + 1;
-  });
-  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  if (!entries.length) return;
-  const maxVal = Math.max(...entries.map(e => e[1]), 1);
-  const barH = 24, gap = 10, labelW = 145, maxBarW = 460;
-  const h = entries.length * (barH + gap) + 10;
-  const svg = `<svg viewBox="0 0 680 ${h}" width="100%" height="${h}" role="img" aria-label="Signals by community bar chart">
-    ${entries.map(([name, val], i) => {
-      const y = i * (barH + gap) + 4;
-      const w = Math.max(12, Math.round((val / maxVal) * maxBarW));
-      return `
-        <text x="0" y="${y + 16}" font-size="12" fill="#57534e" font-family="ui-sans-serif,system-ui,sans-serif">${esc(name)}</text>
-        <rect x="${labelW}" y="${y}" width="${w}" height="${barH}" rx="4" fill="#0f766e" opacity="0.88" />
-        <text x="${labelW + w + 8}" y="${y + 16}" font-size="12" font-weight="700" fill="#1c1917" font-family="ui-sans-serif,system-ui,sans-serif">${val}</text>
-      `;
-    }).join('')}
-  </svg>`;
-  document.getElementById('chartWrap').innerHTML = svg;
-  document.getElementById('chartCard').style.display = 'block';
-}
-
-function renderList() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  const comm = document.getElementById('communityFilter').value;
-  const st = document.getElementById('statusFilter').value;
-  const filtered = ALL_ROWS.filter(s => {
-    if (comm !== 'all' && s.community !== comm) return false;
-    if (st !== 'all' && s.status !== st) return false;
-    if (q) {
-      const hay = `${s.id} ${s.title} ${s.observed_pain} ${s.wedge_spec} ${s.community}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-  document.getElementById('countNote').textContent = `Showing ${filtered.length} of ${ALL_ROWS.length}`;
+fetch('./data/signals.jsonl').then(r => r.text()).then(txt => {
+  const rows = txt.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
   const el = document.getElementById('list');
-  if (!filtered.length) {
-    el.innerHTML = '<div class="card">No matching signals found.</div>';
-    return;
-  }
-  el.innerHTML = filtered.map((s, idx) => `
+  el.innerHTML = rows.map(s => `
     <article class="card">
       <div class="meta">
-        <code>${esc(s.id)}</code>
-        <span>${esc(s.community)} (${esc(s.comment_count)} comments)</span>
-        <span class="badge ${s.status === 'published' ? 'pub' : ''}">${esc(s.status)}</span>
+        <code>${s.id}</code>
+        <span>${s.community} (${s.comment_count} comments)</span>
+        <span class="badge ${s.status === 'published' ? 'pub' : ''}">${s.status}</span>
       </div>
-      <h2>${esc(s.title)}</h2>
-      <p><strong>Observed Pain:</strong> ${esc(s.observed_pain)}</p>
-      <p><strong>Wedge Spec:</strong> ${esc(s.wedge_spec)}</p>
+      <h2>${s.title}</h2>
+      <p><strong>Observed Pain:</strong> ${s.observed_pain}</p>
+      <p><strong>Wedge Spec:</strong> ${s.wedge_spec}</p>
       <p>
-        <a href="${esc(s.primary_url)}" target="_blank" rel="noopener">Primary Thread</a>
-        ${s.fixture ? ` · <a href="./${esc(s.fixture)}">Acceptance Fixture</a> <button class="btn-inline" onclick="toggleFixture(${idx}, '${esc(s.fixture)}')">Preview JSON</button>` : ''}
-        ${s.converted_artifact ? ` · <a href="${esc(s.converted_artifact)}" target="_blank" rel="noopener">Live Conversion</a>` : ''}
+        <a href="${s.primary_url}" target="_blank" rel="noopener">Primary Thread</a>
+        ${s.fixture ? ` · <a href="./${s.fixture}">Acceptance Fixture</a>` : ''}
+        ${s.converted_artifact ? ` · <a href="${s.converted_artifact}" target="_blank" rel="noopener">Live Conversion</a>` : ''}
       </p>
-      <pre class="fixture-box" id="fix-${idx}"></pre>
     </article>
   `).join('');
-}
-
-window.toggleFixture = async function(idx, path) {
-  const box = document.getElementById('fix-' + idx);
-  if (box.classList.contains('open')) {
-    box.classList.remove('open');
-    return;
-  }
-  if (!box.dataset.loaded) {
-    box.textContent = 'Loading ' + path + '...';
-    box.classList.add('open');
-    try {
-      const res = await fetch('./' + path);
-      const data = await res.json();
-      box.textContent = JSON.stringify(data, null, 2);
-      box.dataset.loaded = '1';
-    } catch (e) {
-      box.textContent = 'Error loading fixture: ' + e;
-    }
-  } else {
-    box.classList.add('open');
-  }
-};
-
-fetch('./data/signals.jsonl').then(r => r.text()).then(txt => {
-  ALL_ROWS = txt.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
-  const comms = [...new Set(ALL_ROWS.map(r => r.community).filter(Boolean))].sort();
-  const statuses = [...new Set(ALL_ROWS.map(r => r.status).filter(Boolean))].sort();
-  const cSel = document.getElementById('communityFilter');
-  comms.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cSel.appendChild(o); });
-  const sSel = document.getElementById('statusFilter');
-  statuses.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sSel.appendChild(o); });
-
-  renderKPIs(ALL_ROWS);
-  renderChart(ALL_ROWS);
-  renderList();
-
-  document.getElementById('searchInput').addEventListener('input', renderList);
-  cSel.addEventListener('change', renderList);
-  sSel.addEventListener('change', renderList);
 }).catch(err => {
   document.getElementById('list').textContent = 'Failed to load signals.jsonl: ' + err;
 });
