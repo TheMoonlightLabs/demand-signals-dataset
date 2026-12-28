@@ -1,0 +1,19 @@
+{
+  "fixture_id": "sig-007-postgres-pii-masking-drift",
+  "signal_id": "sig-007",
+  "primary_source": "https://www.reddit.com/r/devops/comments/1yqvabc/how_is_your_team_safely_letting_ai_coding_agents/",
+  "description": "Deterministic CI acceptance fixture for SQL migration PII masking-drift when AI coding agents (Claude Code / Codex / MCP) query Postgres.",
+  "migration_sql": "ALTER TABLE customers ADD COLUMN iban VARCHAR(34);\nALTER TABLE customers ADD COLUMN preferred_locale VARCHAR(16);\nALTER TABLE users ADD COLUMN phone_number TEXT;",
+  "masking_manifest_columns": [
+    "customers.email",
+    "customers.full_name"
+  ],
+  "expected_unmasked_pii_columns": [
+    "customers.iban",
+    "users.phone_number"
+  ],
+  "expected_safe_columns": [
+    "customers.preferred_locale"
+  ],
+  "expected_ci_exit_code": 1
+}
